@@ -59,8 +59,8 @@ public class ScreenCast.Session : Object {
     private bool allow_multiple;
     private CursorMode cursor_mode;
     private PersistMode persist_mode;
-    private RestoreSession? restore_data;
-    private bool should_reset_restore_data;
+    private RestoreSession? restore_session;
+    private bool should_reset_restore_session;
 
     private PipeWireStream[] streams = {};
     private int required_streams = 0;
@@ -94,26 +94,29 @@ public class ScreenCast.Session : Object {
 
     internal void select_sources (
         SourceType source_types, bool allow_multiple, CursorMode cursor_mode,
-        PersistMode persist_mode, RestoreSession? restore_data
+        PersistMode persist_mode, RestoreSession? restore_session
     ) {
         this.source_types = source_types;
         this.allow_multiple = allow_multiple;
         this.cursor_mode = cursor_mode;
         this.persist_mode = persist_mode;
-        this.restore_data = restore_data;
+        this.restore_session = restore_session;
 
-        if (restore_data != null && persist_mode == PersistMode.EXPLICITY_REVOKED) {
-            should_reset_sources.begin (restore_data);
+        if (restore_session != null && persist_mode == PersistMode.EXPLICITY_REVOKED) {
+            should_reset_sources.begin (restore_session);
         }
     }
 
     internal void start (string app_id, string parent_window) {
-        if (persist_mode == PersistMode.EXPLICITY_REVOKED && !should_reset_restore_data && restore_data != null) {
-            RestoreSessionData restore_data = (RestoreSessionData) restore_data.data;
+        if (
+            persist_mode == PersistMode.EXPLICITY_REVOKED &&
+            !should_reset_restore_session && restore_session != null
+        ) {
+            RestoreSessionData restore_session = (RestoreSessionData) restore_session.data;
             setup_recording.begin (
-                restore_data.selected_windows,
-                restore_data.selected_monitors,
-                restore_data.is_virtual,
+                restore_session.selected_windows,
+                restore_session.selected_monitors,
+                restore_session.is_virtual,
                 true
             );
             return;
@@ -322,7 +325,7 @@ public class ScreenCast.Session : Object {
 
         if (desktop_integration == null) {
             debug ("No gala desktop integration found. Resetting sources");
-            should_reset_restore_data = true;
+            should_reset_restore_session = true;
             return;
         }
 
@@ -338,13 +341,13 @@ public class ScreenCast.Session : Object {
                     }
                 }
                 if (!has_existing_window) {
-                    should_reset_restore_data = true;
+                    should_reset_restore_session = true;
                     return;
                 }
             }
         } catch (Error e) {
             warning ("Failed to get windows from desktop integration: %s", e.message);
-            should_reset_restore_data = true;
+            should_reset_restore_session = true;
             return;
         }
     }
@@ -353,7 +356,7 @@ public class ScreenCast.Session : Object {
         var monitor_tracker = new MonitorTracker ();
         foreach (var selected_monitor in restore_data.selected_monitors) {
             if (!monitor_tracker.monitors.any_match ((monitor) => monitor.connector == selected_monitor)) {
-                should_reset_restore_data = true;
+                should_reset_restore_session = true;
                 return;
             }
         }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xdg-desktop-portal-pantheon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-03 15:01+0000\n"
+"POT-Creation-Date: 2026-12-19 18:33+0100\n"
 "PO-Revision-Date: 2026-08-03 05:01+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://l10n.elementaryos.org/projects/desktop/"
@@ -108,27 +108,31 @@ msgstr "バックグラウンドでのアクティビティ"
 msgid "“%s” is running in the background without appropriate permission"
 msgstr "“%s”は適切な許可なくバックグラウンドで動作しています"
 
-#: src/Background/Portal.vala:164
+#: src/Background/Portal.vala:166
 msgid "Custom Command"
 msgstr "カスタムコマンド"
 
-#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
+#: src/ScreenCast/Dialog.vala:55 src/ScreenCast/Dialog.vala:177
 msgid "Entire Display"
 msgstr "ディスプレイ全体"
 
-#: src/ScreenCast/Dialog.vala:74
+#: src/ScreenCast/Dialog.vala:67
+msgid "Always allow screencasting"
+msgstr ""
+
+#: src/ScreenCast/Dialog.vala:84
 msgid "Share"
 msgstr "共有"
 
-#: src/ScreenCast/Dialog.vala:98
+#: src/ScreenCast/Dialog.vala:113
 msgid "Unknown Window"
 msgstr "不明なウィンドウ"
 
-#: src/ScreenCast/Dialog.vala:154
+#: src/ScreenCast/Dialog.vala:169
 msgid "Windows"
 msgstr "ウィンドウ"
 
-#: src/ScreenCast/Dialog.vala:158
+#: src/ScreenCast/Dialog.vala:173
 msgid "Monitors"
 msgstr "モニター"
 

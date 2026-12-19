@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xdg-desktop-portal-pantheon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-03 15:01+0000\n"
+"POT-Creation-Date: 2026-12-19 18:33+0100\n"
 "PO-Revision-Date: 2026-08-14 07:01+0000\n"
 "Last-Translator: кубик круглый <megarainbow29@gmail.com>\n"
 "Language-Team: Russian <https://l10n.elementaryos.org/projects/desktop/"
@@ -109,27 +109,31 @@ msgstr "Фоновая активность"
 msgid "“%s” is running in the background without appropriate permission"
 msgstr "«%s» запущено в фоновом режиме без соответствующего разрешения"
 
-#: src/Background/Portal.vala:164
+#: src/Background/Portal.vala:166
 msgid "Custom Command"
 msgstr "Пользовательская команда"
 
-#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
+#: src/ScreenCast/Dialog.vala:55 src/ScreenCast/Dialog.vala:177
 msgid "Entire Display"
 msgstr "Весь экран"
 
-#: src/ScreenCast/Dialog.vala:74
+#: src/ScreenCast/Dialog.vala:67
+msgid "Always allow screencasting"
+msgstr ""
+
+#: src/ScreenCast/Dialog.vala:84
 msgid "Share"
 msgstr "Начать демонстрацию"
 
-#: src/ScreenCast/Dialog.vala:98
+#: src/ScreenCast/Dialog.vala:113
 msgid "Unknown Window"
 msgstr "Неизвестное окно"
 
-#: src/ScreenCast/Dialog.vala:154
+#: src/ScreenCast/Dialog.vala:169
 msgid "Windows"
 msgstr "Окна"
 
-#: src/ScreenCast/Dialog.vala:158
+#: src/ScreenCast/Dialog.vala:173
 msgid "Monitors"
 msgstr "Мониторы"
 

@@ -107,9 +107,9 @@ public class ScreenCast.Portal : Object {
             cursor_mode = (CursorMode) options["cursor_mode"];
         }
 
-        RestoreSession? restore_data = null;
+        RestoreSession? restore_session = null;
         if ("restore_data" in options) {
-            restore_data = (RestoreSession) options["restore_data"];
+            restore_session = (RestoreSession) options["restore_data"];
         }
 
         PersistMode persist_mode = APPLICATION_IS_RUNNING;
@@ -117,7 +117,7 @@ public class ScreenCast.Portal : Object {
             persist_mode = (PersistMode) options["persist_mode"];
         }
 
-        sessions[session_handle].select_sources (source_types, multiple, cursor_mode, persist_mode, restore_data);
+        sessions[session_handle].select_sources (source_types, multiple, cursor_mode, persist_mode, restore_session);
 
         response = 0;
         results = new HashTable<string, Variant> (str_hash, str_equal);
@@ -161,9 +161,9 @@ public class ScreenCast.Portal : Object {
         response = _response;
         results["streams"] = streams;
         if (restore_session_data != null) {
-            Variant restore_data_response = restore_session_data;
-            RestoreSession restore_data = {"eos", 1, restore_data_response};
-            results["restore_data"] = restore_data;
+            Variant restore_session_data_variant = restore_session_data;
+            RestoreSession restore_session = {"pantheon", 1, restore_session_data_variant};
+            results["restore_data"] = restore_session;
             results["persist_mode"] = PersistMode.EXPLICITY_REVOKED;
         }
     }

@@ -64,7 +64,7 @@ public class ScreenCast.Dialog : PortalDialog {
             margin_start = 12
         };
 
-        var always_allow_check_button = new Gtk.CheckButton.with_label ("Always allow");
+        var always_allow_check_button = new Gtk.CheckButton.with_label (_("Always allow screencasting"));
 
         var scrolled_window = new Gtk.ScrolledWindow () {
             child = list_box,

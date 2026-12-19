@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xdg-desktop-portal-pantheon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-03 15:01+0000\n"
+"POT-Creation-Date: 2026-12-19 18:33+0100\n"
 "PO-Revision-Date: 2026-01-19 15:55+0000\n"
 "Last-Translator: Jernej Virag <jernej@virag.si>\n"
 "Language-Team: Slovenian <https://l10n.elementaryos.org/projects/desktop/"
@@ -22,7 +22,6 @@ msgstr ""
 
 #: src/Access/LocationDialog.vala:14
 #, fuzzy
-#| msgid "An application requested to open a %s."
 msgid "An application wants to access your location"
 msgstr "Aplikacija je zahtevala odprtje %s."
 
@@ -34,7 +33,6 @@ msgstr ""
 
 #: src/Access/LocationDialog.vala:21
 #, fuzzy, c-format
-#| msgid "“%s” requested to open a %s."
 msgid "“%s” wants to access your location"
 msgstr "“%s” zahteva odprtje %s."
 
@@ -45,7 +43,6 @@ msgstr ""
 
 #: src/Account/Dialog.vala:32
 #, fuzzy
-#| msgid "An application requested to open a %s."
 msgid "An application wants to access your name and photo"
 msgstr "Aplikacija je zahtevala odprtje %s."
 
@@ -55,7 +52,6 @@ msgstr ""
 
 #: src/Account/Dialog.vala:40
 #, fuzzy, c-format
-#| msgid "“%s” requested to open a %s."
 msgid "“%s” wants to access your name and photo"
 msgstr "“%s” zahteva odprtje %s."
 
@@ -66,19 +62,16 @@ msgstr ""
 
 #: src/AppChooser/Dialog.vala:61
 #, fuzzy, c-format
-#| msgid "An application requested to open a %s."
 msgid "An application wants to open a %s"
 msgstr "Aplikacija je zahtevala odprtje %s."
 
 #: src/AppChooser/Dialog.vala:63
 #, fuzzy, c-format
-#| msgid "“%s” requested to open a %s."
 msgid "“%s” wants to open a %s"
 msgstr "“%s” zahteva odprtje %s."
 
 #: src/AppChooser/Dialog.vala:67
 #, fuzzy
-#| msgid "Open file with…"
 msgid "Open with…"
 msgstr "Odpri datoteko z …"
 
@@ -117,27 +110,31 @@ msgstr "Aktivnost v ozadju"
 msgid "“%s” is running in the background without appropriate permission"
 msgstr "“%s” teče v ozadju brez ustreznega dovoljenja"
 
-#: src/Background/Portal.vala:164
+#: src/Background/Portal.vala:166
 msgid "Custom Command"
 msgstr "Ukaz po meri"
 
-#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
+#: src/ScreenCast/Dialog.vala:55 src/ScreenCast/Dialog.vala:177
 msgid "Entire Display"
 msgstr "Cel zaslon"
 
-#: src/ScreenCast/Dialog.vala:74
+#: src/ScreenCast/Dialog.vala:67
+msgid "Always allow screencasting"
+msgstr ""
+
+#: src/ScreenCast/Dialog.vala:84
 msgid "Share"
 msgstr "Deli"
 
-#: src/ScreenCast/Dialog.vala:98
+#: src/ScreenCast/Dialog.vala:113
 msgid "Unknown Window"
 msgstr "Neznano okno"
 
-#: src/ScreenCast/Dialog.vala:154
+#: src/ScreenCast/Dialog.vala:169
 msgid "Windows"
 msgstr "Okna"
 
-#: src/ScreenCast/Dialog.vala:158
+#: src/ScreenCast/Dialog.vala:173
 msgid "Monitors"
 msgstr "Zasloni"
 
