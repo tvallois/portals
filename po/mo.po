@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xdg-desktop-portal-pantheon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 18:33+0100\n"
+"POT-Creation-Date: 2026-08-03 15:01+0000\n"
 "PO-Revision-Date: 2024-12-19 16:04+0000\n"
 "Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Moldovan <https://l10n.elementary.io/projects/desktop/portals/"
@@ -106,31 +106,27 @@ msgstr ""
 msgid "“%s” is running in the background without appropriate permission"
 msgstr ""
 
-#: src/Background/Portal.vala:166
+#: src/Background/Portal.vala:164
 msgid "Custom Command"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:55 src/ScreenCast/Dialog.vala:177
+#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
 msgid "Entire Display"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:67
-msgid "Always allow screencasting"
-msgstr ""
-
-#: src/ScreenCast/Dialog.vala:84
+#: src/ScreenCast/Dialog.vala:74
 msgid "Share"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:113
+#: src/ScreenCast/Dialog.vala:98
 msgid "Unknown Window"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:169
+#: src/ScreenCast/Dialog.vala:154
 msgid "Windows"
 msgstr "Ferestre"
 
-#: src/ScreenCast/Dialog.vala:173
+#: src/ScreenCast/Dialog.vala:158
 msgid "Monitors"
 msgstr ""
 
@@ -172,6 +168,7 @@ msgstr ""
 
 #: src/Screenshot/SetupDialog.vala:75
 #, fuzzy
+#| msgid "Windows"
 msgid "Window"
 msgstr "Ferestre"
 

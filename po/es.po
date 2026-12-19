@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xdg-desktop-portal-pantheon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 18:33+0100\n"
+"POT-Creation-Date: 2026-08-03 15:01+0000\n"
 "PO-Revision-Date: 2026-09-01 17:01+0000\n"
 "Last-Translator: Italo Felipe Capasso Ballesteros <italo@gp-mail.com>\n"
 "Language-Team: Spanish <https://l10n.elementaryos.org/projects/desktop/"
@@ -108,31 +108,27 @@ msgstr "Actividad en segundo plano"
 msgid "“%s” is running in the background without appropriate permission"
 msgstr "«%s» se está ejecutando en segundo plano sin los permisos adecuados"
 
-#: src/Background/Portal.vala:166
+#: src/Background/Portal.vala:164
 msgid "Custom Command"
 msgstr "Comando personalizado"
 
-#: src/ScreenCast/Dialog.vala:55 src/ScreenCast/Dialog.vala:177
+#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
 msgid "Entire Display"
 msgstr "Toda la pantalla"
 
-#: src/ScreenCast/Dialog.vala:67
-msgid "Always allow screencasting"
-msgstr ""
-
-#: src/ScreenCast/Dialog.vala:84
+#: src/ScreenCast/Dialog.vala:74
 msgid "Share"
 msgstr "Compartir"
 
-#: src/ScreenCast/Dialog.vala:113
+#: src/ScreenCast/Dialog.vala:98
 msgid "Unknown Window"
 msgstr "Ventana desconocida"
 
-#: src/ScreenCast/Dialog.vala:169
+#: src/ScreenCast/Dialog.vala:154
 msgid "Windows"
 msgstr "Ventanas"
 
-#: src/ScreenCast/Dialog.vala:173
+#: src/ScreenCast/Dialog.vala:158
 msgid "Monitors"
 msgstr "Monitores"
 

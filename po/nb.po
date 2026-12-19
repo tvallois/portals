@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xdg-desktop-portal-pantheon\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 18:33+0100\n"
+"POT-Creation-Date: 2026-08-03 15:01+0000\n"
 "PO-Revision-Date: 2024-12-19 16:04+0000\n"
 "Last-Translator: anonymous <noreply@weblate.org>\n"
 "Language-Team: Norwegian Bokmål <https://l10n.elementary.io/projects/desktop/"
@@ -32,6 +32,7 @@ msgstr ""
 
 #: src/Access/LocationDialog.vala:21
 #, fuzzy, c-format
+#| msgid "“%s” requested to open a %s."
 msgid "“%s” wants to access your location"
 msgstr "«%s» forespurte åpning av %s."
 
@@ -51,6 +52,7 @@ msgstr ""
 
 #: src/Account/Dialog.vala:40
 #, fuzzy, c-format
+#| msgid "“%s” requested to open a %s."
 msgid "“%s” wants to access your name and photo"
 msgstr "«%s» forespurte åpning av %s."
 
@@ -66,6 +68,7 @@ msgstr "Et program har bedt om å åpne %s."
 
 #: src/AppChooser/Dialog.vala:63
 #, fuzzy, c-format
+#| msgid "“%s” requested to open a %s."
 msgid "“%s” wants to open a %s"
 msgstr "«%s» forespurte åpning av %s."
 
@@ -109,31 +112,27 @@ msgstr "Bakgrunnsaktivitet"
 msgid "“%s” is running in the background without appropriate permission"
 msgstr "«%s» kjører i bakgrunnen uten tilstrekkelig adgangsinnvilgelse."
 
-#: src/Background/Portal.vala:166
+#: src/Background/Portal.vala:164
 msgid "Custom Command"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:55 src/ScreenCast/Dialog.vala:177
+#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
 msgid "Entire Display"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:67
-msgid "Always allow screencasting"
-msgstr ""
-
-#: src/ScreenCast/Dialog.vala:84
+#: src/ScreenCast/Dialog.vala:74
 msgid "Share"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:113
+#: src/ScreenCast/Dialog.vala:98
 msgid "Unknown Window"
 msgstr ""
 
-#: src/ScreenCast/Dialog.vala:169
+#: src/ScreenCast/Dialog.vala:154
 msgid "Windows"
 msgstr "Vinduer"
 
-#: src/ScreenCast/Dialog.vala:173
+#: src/ScreenCast/Dialog.vala:158
 msgid "Monitors"
 msgstr ""
 
@@ -175,6 +174,7 @@ msgstr ""
 
 #: src/Screenshot/SetupDialog.vala:75
 #, fuzzy
+#| msgid "Windows"
 msgid "Window"
 msgstr "Vinduer"
 
@@ -204,6 +204,7 @@ msgstr "Tilslør tekst:"
 
 #: src/Screenshot/SetupDialog.vala:202
 #, fuzzy
+#| msgid "Take Screenshot"
 msgid "Screenshot"
 msgstr "Utfør skjermavbildning"
 
