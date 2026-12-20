@@ -14,18 +14,10 @@ private interface Mutter.ScreenCast : Object {
 private interface Mutter.ScreenCastSession : Object {
     public signal void closed ();
 
-    public abstract async ObjectPath record_area (
-        int x, int y, int width, int height, HashTable<string, Variant> properties
-    ) throws DBusError, IOError;
-    public abstract async ObjectPath record_monitor (
-        string connector, HashTable<string, Variant> properties
-    ) throws DBusError, IOError;
-    public abstract async ObjectPath record_virtual (
-        HashTable<string, Variant> properties
-    ) throws DBusError, IOError;
-    public abstract async ObjectPath record_window (
-        HashTable<string, Variant> properties
-    ) throws DBusError, IOError;
+    public abstract async ObjectPath record_area (int x, int y, int width, int height, HashTable<string, Variant> properties) throws DBusError, IOError;
+    public abstract async ObjectPath record_monitor (string connector, HashTable<string, Variant> properties) throws DBusError, IOError;
+    public abstract async ObjectPath record_virtual (HashTable<string, Variant> properties) throws DBusError, IOError;
+    public abstract async ObjectPath record_window (HashTable<string, Variant> properties) throws DBusError, IOError;
 
     public abstract async void start () throws DBusError, IOError;
     public abstract async void stop () throws DBusError, IOError;

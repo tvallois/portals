@@ -38,8 +38,7 @@ public class ScreenCast.Dialog : PortalDialog {
 
             foreach (var monitor in monitor_tracker.monitors) {
                 var row = new SelectionRow (
-                    MONITOR, monitor.connector, monitor.display_name,
-                    new ThemedIcon ("video-display"), allow_multiple ? null : group
+                    MONITOR, monitor.connector, monitor.display_name, new ThemedIcon ("video-display"), allow_multiple ? null : group
                 );
 
                 monitor_rows.append (row);
