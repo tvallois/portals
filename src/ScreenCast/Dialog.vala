@@ -10,6 +10,7 @@ public class ScreenCast.Dialog : PortalDialog {
     public bool allow_multiple { get; construct; }
 
     public int n_selected { get; private set; default = 0; }
+    public bool always_allow_screen_cast { get { return always_allow_check_button.active; } }
 
     private List<SelectionRow> window_rows;
     private List<SelectionRow> monitor_rows;
@@ -17,7 +18,7 @@ public class ScreenCast.Dialog : PortalDialog {
 
     private Gtk.ListBox list_box;
     private Gtk.CheckButton? group = null;
-    public bool always_allow_screen_cast { get; set; }
+    private Gtk.CheckButton always_allow_check_button;
 
     public Dialog (SourceType source_types, bool allow_multiple) {
         Object (source_types: source_types, allow_multiple: allow_multiple);
@@ -56,14 +57,14 @@ public class ScreenCast.Dialog : PortalDialog {
             setup_row (virtual_row);
         }
 
-        var frame_with_always_allow_check_button = new Granite.Box (VERTICAL) {
+        var main_box = new Granite.Box (VERTICAL) {
             margin_top = 12,
             margin_end = 12,
             margin_bottom = 12,
             margin_start = 12
         };
 
-        var always_allow_check_button = new Gtk.CheckButton.with_label (_("Always allow screencasting"));
+        always_allow_check_button = new Gtk.CheckButton.with_label (_("Always allow screencasting"));
 
         var scrolled_window = new Gtk.ScrolledWindow () {
             child = list_box,
@@ -74,10 +75,10 @@ public class ScreenCast.Dialog : PortalDialog {
             child = scrolled_window,
         };
 
-        frame_with_always_allow_check_button.append (frame);
-        frame_with_always_allow_check_button.append (always_allow_check_button);
+        main_box.append (frame);
+        main_box.append (always_allow_check_button);
 
-        content = frame_with_always_allow_check_button;
+        content = main_box;
         default_height = 425;
 
         allow_label = _("Share");
@@ -86,11 +87,6 @@ public class ScreenCast.Dialog : PortalDialog {
             to_val.set_boolean (n_selected > 0);
             return true;
         });
-
-        bind_property (
-            "always-allow-screen-cast", always_allow_check_button,
-            "active", GLib.BindingFlags.BIDIRECTIONAL
-        );
     }
 
     private async void populate_windows () {

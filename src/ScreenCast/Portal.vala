@@ -26,13 +26,13 @@ public enum ScreenCast.PersistMode {
     EXPLICITY_REVOKED = 2
 }
 
-public struct RestoreSession {
+public struct ScreenCast.RestoreSession {
     public string vendor_name;
     public uint format_version;
     public Variant data;
 }
 
-public struct RestoreSessionData {
+public struct ScreenCast.RestoreSessionData {
     uint64[] selected_windows;
     string[] selected_monitors;
     bool is_virtual;
@@ -139,15 +139,12 @@ public class ScreenCast.Portal : Object {
         uint _response = 2;
         Session.PipeWireStream[] streams = {};
         RestoreSessionData? restore_session_data = null;
-        session.started.connect ((session_response, session_streams) => {
+        session.started.connect ((session_response, session_streams, session_data) => {
             _response = session_response;
             streams = session_streams;
+            restore_session_data = session_data;
 
             start.callback ();
-        });
-
-        session.config_reminded.connect ((selected_windows, selected_monitors, is_virtual) => {
-            restore_session_data = { selected_windows, selected_monitors, is_virtual };
         });
 
         session.start (app_id, parent_window);

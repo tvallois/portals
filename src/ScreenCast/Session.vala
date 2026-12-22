@@ -39,9 +39,7 @@ public class ScreenCast.Session : Object {
 
     public signal void closed (HashTable<string, Variant> details);
 
-    internal signal void started (uint response, PipeWireStream[] streams);
-
-    internal signal void config_reminded (uint64[] selected_windows, string[] selected_monitors, bool is_virtual);
+    internal signal void started (uint response, PipeWireStream[] streams, RestoreSessionData? restore_session_data = null);
 
     public uint version { get; default = 1; }
 
@@ -55,6 +53,7 @@ public class ScreenCast.Session : Object {
     private bool should_reset_restore_session;
 
     private PipeWireStream[] streams = {};
+    private RestoreSessionData? restore_session_data = null;
     private int required_streams = 0;
 
     internal async bool init () {
@@ -167,10 +166,10 @@ public class ScreenCast.Session : Object {
     private async void setup_recording (
         uint64[] selected_windows, string[] selected_monitors, bool is_virtual, bool should_remind
     ) {
+        //Should we fail if one fails or if all fail? Currently it's all
         uint64[] reminded_windows = {};
         string[] reminded_monitors = {};
 
-        //Should we fail if one fails or if all fail? Currently it's all
         foreach (var window in selected_windows) {
             if (yield record_window (window)) {
                 required_streams++;
@@ -195,11 +194,12 @@ public class ScreenCast.Session : Object {
             return;
         }
 
+        if (should_remind) {
+            restore_session_data = { reminded_windows, reminded_monitors, is_virtual };
+        }
+
         try {
             yield session.start ();
-            if (should_remind) {
-                config_reminded (reminded_windows, reminded_monitors, is_virtual);
-            }
         } catch (Error e) {
             warning ("Failed to start mutter session: %s", e.message);
             started (2, streams);
@@ -287,7 +287,7 @@ public class ScreenCast.Session : Object {
     private void pipe_wire_stream_added (PipeWireStream pipe_wire_stream) {
         streams += pipe_wire_stream;
         if (streams.length == required_streams) {
-            started (0, streams);
+            started (0, streams, restore_session_data);
         }
     }
 
